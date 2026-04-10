@@ -1,0 +1,86 @@
+//managed implementation in class zbp_i_cour_trk_h_157 unique;
+//strict ( 2 );
+//
+//define behavior for ZI_COUR_TRK_H_157 //alias <alias_name>
+//persistent table zcour_trk_h_157
+//lock master
+//authorization master ( instance )
+////etag master <field_name>
+//{
+//  create ( authorization : global );
+//  update;
+//  delete;
+//  field ( readonly ) TrackingId;
+//  association _Packages { create; }
+//}
+//
+//define behavior for ZI_COUR_TRK_I_157 //alias <alias_name>
+//persistent table zcour_trk_i_157
+//lock dependent by _Tracking
+//authorization dependent by _Tracking
+////etag master <field_name>
+//{
+//  update;
+//  delete;
+//  field ( readonly ) TrackingId, PackageId;
+//  association _Tracking;
+//}
+managed implementation in class zbp_i_cour_trk_h unique;
+strict ( 2 );
+with draft;
+
+// --- HEADER ---
+define behavior for ZI_COUR_TRK_H_157 alias Tracking
+persistent table zcour_trk_h_157
+draft table zdcour_trk_h
+lock master total etag LastChangedAt
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  create; update; delete;
+  association _Packages { create; with draft; }
+
+  draft action Edit; draft action Resume; draft determine action Prepare;
+  draft action Activate optimized; draft action Discard;
+
+  field ( readonly : update ) TrackingId;
+
+  // CRITICAL FOR MANAGED: Maps CDS fields to DB fields
+  mapping for zcour_trk_h_157
+  {
+    TrackingId = tracking_id;
+    SenderName = sender_name;
+    ReceiverName = receiver_name;
+    Status = status;
+    CurrLocation = curr_location;
+    EstDelivery = est_delivery;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+}
+
+// --- ITEM ---
+define behavior for ZI_COUR_TRK_I_157 alias Packages
+persistent table zcour_trk_i_157
+draft table zdcour_trk_i
+lock dependent by _Tracking
+authorization dependent by _Tracking
+etag master LocalLastChangedAt
+{
+  update; delete;
+  association _Tracking { with draft; }
+
+  field ( readonly ) TrackingId;
+  field ( readonly : update ) PackageId;
+
+  mapping for zcour_trk_i_157
+  {
+    TrackingId = tracking_id;
+    PackageId = package_id;
+    PackageType = package_type;
+    WeightKg = weight_kg;
+    Unit = unit;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

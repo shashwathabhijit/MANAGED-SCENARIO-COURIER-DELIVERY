@@ -1,0 +1,5 @@
+@EndUserText.label: 'Courier Tracking Service'
+define service ZUI_COUR_TRK_157 {
+  expose ZC_COUR_TRK_H_157 as Tracking;
+  expose ZC_COUR_TRK_I_157 as Packages;
+}

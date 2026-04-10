@@ -1,0 +1,42 @@
+//projection;
+//strict ( 2 );
+//use draft;
+//
+//define behavior for ZC_COUR_TRK_H_157 alias Tracking
+//{
+//  use create;
+//  use update;
+//  use delete;
+//
+//  use action Edit;
+//  use action Resume;
+//  use action Prepare;
+//  use action Activate;
+//  use action Discard;
+//
+//  use association _Packages { create; with draft; }
+//}
+//
+//define behavior for ZC_COUR_TRK_I_157 alias Packages
+//{
+//  use update;
+//  use delete;
+//
+//  use association _Tracking { with draft; }
+//}
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_COUR_TRK_H_157 alias Tracking
+{
+  use create; use update; use delete;
+  use action Edit; use action Activate; use action Discard; use action Prepare; use action Resume;
+  use association _Packages { create; with draft; }
+}
+
+define behavior for ZC_COUR_TRK_I_157 alias Packages
+{
+  use update; use delete;
+  use association _Tracking { with draft; }
+}

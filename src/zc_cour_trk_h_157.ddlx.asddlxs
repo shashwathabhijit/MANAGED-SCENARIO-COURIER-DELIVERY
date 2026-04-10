@@ -1,0 +1,39 @@
+@Metadata.layer: #CORE
+@UI: { headerInfo: { typeName: 'Shipment', typeNamePlural: 'Shipments', title: { value: 'TrackingId' } } }
+annotate entity ZC_COUR_TRK_H_157 with
+{
+  @UI.facet: [ 
+    { id: 'StatusDP', purpose: #HEADER, type: #DATAPOINT_REFERENCE, targetQualifier: 'StatusData', position: 10 },
+    { id: 'ShipInfo', type: #COLLECTION, label: 'Tracking Details', position: 10 },
+    { id: 'BasicData', parentId: 'ShipInfo', type: #FIELDGROUP_REFERENCE, label: 'Delivery Info', targetQualifier: 'BasicGrp', position: 10 },
+    { id: 'Items', type: #LINEITEM_REFERENCE, label: 'Packages', position: 20, targetElement: '_Packages' } 
+  ]
+  
+  @EndUserText.label: 'Tracking ID'
+  @UI.selectionField: [{position: 10}]
+  @UI.lineItem: [{position: 10}]
+  @UI.fieldGroup: [{qualifier: 'BasicGrp', position: 10}]
+  TrackingId;
+
+  @EndUserText.label: 'Sender Name'
+  @UI.selectionField: [{position: 20}]
+  @UI.lineItem: [{position: 20}]
+  @UI.fieldGroup: [{qualifier: 'BasicGrp', position: 20}]
+  SenderName;
+
+  @EndUserText.label: 'Receiver Name'
+  @UI.lineItem: [{position: 30}]
+  @UI.fieldGroup: [{qualifier: 'BasicGrp', position: 30}]
+  ReceiverName;
+
+  @EndUserText.label: 'Current Status'
+  @UI.lineItem: [{position: 40}]
+  @UI.dataPoint: { qualifier: 'StatusData', title: 'Status' }
+  @UI.fieldGroup: [{qualifier: 'BasicGrp', position: 40}]
+  Status;
+
+  @EndUserText.label: 'Current Location'
+  @UI.lineItem: [{position: 50}]
+  @UI.fieldGroup: [{qualifier: 'BasicGrp', position: 50}]
+  CurrLocation;
+}
